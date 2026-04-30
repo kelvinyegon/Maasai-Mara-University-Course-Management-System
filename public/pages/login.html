@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en">
+  <head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MMU CMS Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css"></head>
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,#075985,transparent_30%),radial-gradient(circle_at_bottom_right,#166534,transparent_30%)] opacity-60"></div>
+  <main class="glass relative w-full max-w-5xl rounded-3xl overflow-hidden grid md:grid-cols-2">
+    <section class="p-10 bg-gradient-to-br from-sky-900/50 to-emerald-900/40">
+      <p class="text-emerald-300 font-bold">Maasai Mara University</p>
+      <h1 class="text-4xl font-black mt-4">Course Management System</h1>
+      <p class="text-slate-300 mt-4">Manage units from First Year to Fourth Year, student registration, departments, lecturers and academic records.</p>
+      <div class="mt-8 grid gap-3 text-sm text-slate-200"><div class="card">Admin Dashboard and Unit CRUD</div><div class="card">Student Unit Registration</div>
+      <div class="card">JWT Security and MongoDB</div></div>
+    </section>
+    <section class="p-10">
+      <h2 class="text-2xl font-bold">Login</h2><p class="text-slate-400 text-sm mt-1">Demo admin: admin@mmu.ac.ke / admin123</p>
+      <p class="text-slate-400 text-sm">Demo student: student@mmu.ac.ke / student123</p>
+      <form id="loginForm" class="mt-6 space-y-4"><input class="input" id="email" type="email" placeholder="Email" required><input class="input" id="password" type="password" placeholder="Password" required>
+        <button class="btn btn-primary w-full">Login</button></form>
+      <div class="my-6 border-t border-slate-700"></div>
+      <h3 class="font-bold">Create Account</h3>
+      <form id="registerForm" class="mt-4 space-y-3">
+        <input class="input" id="rName" placeholder="Full name" required>
+        <input class="input" id="rEmail" type="email" placeholder="Email" required><input class="input" id="rPassword" type="password" placeholder="Password" required><select class="input" id="rRole"><option value="student">Student</option><option value="admin">Admin</option></select>
+        <button class="btn bg-slate-700 w-full">Register</button></form>
+      <p id="message" class="mt-4 text-sm"></p>
+    </section>
+  </main>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

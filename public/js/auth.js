@@ -1,0 +1,5 @@
+const API = '/api';
+const msg = document.getElementById('message');
+function saveSession(data){ localStorage.setItem('token', data.token); localStorage.setItem('user', JSON.stringify(data.user)); location.href = data.user.role === 'admin' ? '/pages/admin.html' : '/pages/student.html'; }
+document.getElementById('loginForm').addEventListener('submit', async e => { e.preventDefault(); const res = await fetch(`${API}/auth/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ email:email.value, password:password.value }) }); const data = await res.json(); if(!res.ok){ msg.textContent=data.message; return; } saveSession(data); });
+document.getElementById('registerForm').addEventListener('submit', async e => { e.preventDefault(); const res = await fetch(`${API}/auth/register`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ fullName:rName.value, email:rEmail.value, password:rPassword.value, role:rRole.value }) }); const data = await res.json(); if(!res.ok){ msg.textContent=data.message; return; } saveSession(data); });
